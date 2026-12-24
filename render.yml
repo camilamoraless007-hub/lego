@@ -1,0 +1,61 @@
+name: Render BrickTales short
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: Video resolution
+        type: choice
+        default: preview
+        options:
+          - preview
+          - full-hd
+      story:
+        description: Story look
+        type: choice
+        default: desert
+        options:
+          - desert
+          - frost
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QUALITY: ${{ inputs.quality }}
+      STORY: ${{ inputs.story }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri
+          python -m pip install -r requirements.txt
+      - name: Render ten-second original animation
+        run: |
+          case "$QUALITY" in
+            full-hd) W=1080; H=1920 ;;
+            *) W=540; H=960 ;;
+          esac
+          case "$STORY" in
+            frost) CONFIG=story_frost.json ;;
+            *) CONFIG=story.json ;;
+          esac
+          python render.py --story "$CONFIG" --width "$W" --height "$H" --fps 24 --output output/BrickTales.mp4
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate -of default=nw=1 output/BrickTales.mp4
+      - name: Downloadable MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrickTales-Video
+          path: output/BrickTales.mp4
+          if-no-files-found: error
+          retention-days: 7
