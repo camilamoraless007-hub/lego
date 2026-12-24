@@ -1,0 +1,8 @@
+{
+  "title": "The Lost Signal",
+  "hero": {"name": "Nova", "suit": "#147E86", "trim": "#F7B34B", "skin": "#FFCA86"},
+  "robot": {"name": "Pip", "shell": "#EDE4C4", "accent": "#E98752", "light": "#8DFFE1"},
+  "world": {"ground": "#C98954", "sand": "#E7A66D", "rock": "#B76645", "sky": "#F7C89A"},
+  "captions": ["A signal in the desert…", "One last spark.", "No one gets left behind."],
+  "seed": 18
+}

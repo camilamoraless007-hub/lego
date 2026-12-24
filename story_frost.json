@@ -1,0 +1,8 @@
+{
+  "title": "The Frozen Signal",
+  "hero": {"name": "Arlo", "suit": "#345AB4", "trim": "#E46B50", "skin": "#FFCB9D"},
+  "robot": {"name": "Byte", "shell": "#DCE9EB", "accent": "#6651AE", "light": "#B7F5FF"},
+  "world": {"ground": "#97BAD5", "sand": "#D8EDF7", "rock": "#7B9BBF", "sky": "#CBDDF0"},
+  "captions": ["A signal beneath the snow…", "One last spark.", "Even here, we're not alone."],
+  "seed": 87
+}
