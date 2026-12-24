@@ -1,4 +1,4 @@
-name: Render BrickTales short
+name: Render BrickTales shorts
 
 on:
   workflow_dispatch:
